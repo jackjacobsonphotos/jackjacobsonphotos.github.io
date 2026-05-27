@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jack Jacobson Photos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0a0a0a;
+      --bg2:       #111111;
+      --bg3:       #181818;
+      --accent:    #c0132a;
+      --accent2:   #e8172f;
+      --light:     #f0ece4;
+      --muted:     #6b6b6b;
+      --border:    rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--light);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, background 0.2s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(192,19,42,0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s ease, width 0.2s, height 0.2s, border-color 0.2s;
+      transform: translate(-50%, -50%);
+    }
+    body:has(a:hover) .cursor-ring,
+    body:has(button:hover) .cursor-ring {
+      width: 56px; height: 56px;
+      border-color: var(--accent);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+      backdrop-filter: blur(4px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      color: var(--light);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--light); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 7rem 3rem 5rem 3rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 8vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--light);
+      margin-bottom: 1.8rem;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+      display: block;
+    }
+    .hero-desc {
+      max-width: 380px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(240,236,228,0.6);
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light);
+      border: 1px solid var(--border);
+      padding: 1rem 2rem;
+      transition: background 0.3s, border-color 0.3s;
+      width: fit-content;
+    }
+    .hero-cta:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .hero-cta svg { transition: transform 0.3s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 40%);
+      z-index: 1;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, transparent 40%);
+      z-index: 1;
+    }
+    .hero-img-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      height: 100%;
+      padding: 0;
+    }
+    .hero-img-cell {
+      overflow: hidden;
+      background: var(--bg3);
+      position: relative;
+    }
+    .hero-img-cell::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: 0.6rem; left: 0.8rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,236,228,0.4);
+      z-index: 3;
+    }
+    /* Placeholder patterns for images */
+    .hero-img-cell:nth-child(1) { background: linear-gradient(135deg, #1a0a0a 0%, #2d0f14 60%, #1a0505 100%); }
+    .hero-img-cell:nth-child(2) { background: linear-gradient(135deg, #0d0d1a 0%, #1a1040 100%); margin-top: 3rem; }
+    .hero-img-cell:nth-child(3) { background: linear-gradient(135deg, #0a1a0a 0%, #0f2010 100%); margin-top: -3rem; }
+    .hero-img-cell:nth-child(4) { background: linear-gradient(135deg, #1a1205 0%, #2d2010 100%); }
+
+    /* Photo overlay decorative elements */
+    .hero-img-cell .stage-light {
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(ellipse at top, rgba(192,19,42,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-img-cell:nth-child(2) .stage-light { background: radial-gradient(ellipse at top, rgba(80,60,180,0.3) 0%, transparent 70%); }
+    .hero-img-cell:nth-child(3) .stage-light { background: radial-gradient(ellipse at top, rgba(40,160,80,0.2) 0%, transparent 70%); }
+    .hero-img-cell:nth-child(4) .stage-light { background: radial-gradient(ellipse at top, rgba(220,150,20,0.25) 0%, transparent 70%); }
+
+    /* Crowd silhouette SVG fills */
+    .crowd-svg {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      opacity: 0.6;
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10;
+      display: flex;
+      gap: 2rem;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Scrolling ticker */
+    .ticker-wrap {
+      background: var(--accent);
+      overflow: hidden;
+      padding: 0.6rem 0;
+      white-space: nowrap;
+    }
+    .ticker {
+      display: inline-flex;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      padding: 0 2rem;
+      color: rgba(240,236,228,0.9);
+    }
+    .ticker span::before { content: '✦  '; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* PORTFOLIO */
+    #portfolio {
+      padding: 6rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+    .section-count {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--border);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Filter tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: none;
+      transition: all 0.2s;
+    }
+    .tab:hover, .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--light);
+    }
+
+    /* Masonry grid */
+    .photo-grid {
+      columns: 3;
+      column-gap: 8px;
+    }
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .photo-item:nth-child(3n+1) { --h: 320px; }
+    .photo-item:nth-child(3n+2) { --h: 240px; }
+    .photo-item:nth-child(3n)   { --h: 280px; }
+    .photo-item:nth-child(5)    { --h: 400px; }
+
+    .photo-placeholder {
+      width: 100%;
+      height: var(--h, 280px);
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Each cell gets a unique dark moody concert gradient */
+    .photo-item:nth-child(1)  .photo-placeholder { background: linear-gradient(160deg,#1a0810 0%,#3d0f1a 50%,#0d0408 100%); }
+    .photo-item:nth-child(2)  .photo-placeholder { background: linear-gradient(160deg,#060d1a 0%,#142040 50%,#04080d 100%); }
+    .photo-item:nth-child(3)  .photo-placeholder { background: linear-gradient(160deg,#1a1205 0%,#3d2a08 50%,#0d0a02 100%); }
+    .photo-item:nth-child(4)  .photo-placeholder { background: linear-gradient(160deg,#0a1a0a 0%,#1a3514 50%,#040d04 100%); }
+    .photo-item:nth-child(5)  .photo-placeholder { background: linear-gradient(160deg,#1a0d14 0%,#3d1a2a 50%,#0d060a 100%); }
+    .photo-item:nth-child(6)  .photo-placeholder { background: linear-gradient(160deg,#0d0a1a 0%,#201440 50%,#060408 100%); }
+    .photo-item:nth-child(7)  .photo-placeholder { background: linear-gradient(160deg,#1a0808 0%,#400d0d 50%,#0d0404 100%); }
+    .photo-item:nth-child(8)  .photo-placeholder { background: linear-gradient(160deg,#0d1a10 0%,#143020 50%,#040d06 100%); }
+    .photo-item:nth-child(9)  .photo-placeholder { background: linear-gradient(160deg,#1a1008 0%,#402014 50%,#0d0804 100%); }
+
+    .photo-placeholder .light-beam {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.06) 0%, transparent 100%);
+      clip-path: polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+    }
+    .photo-placeholder .crowd-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 35%;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    }
+    .photo-placeholder .dot-performer {
+      position: absolute;
+      top: 30%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 12px; height: 12px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      box-shadow: 0 0 20px 8px rgba(255,255,255,0.15), 0 0 60px 20px rgba(192,19,42,0.2);
+    }
+    .photo-placeholder .add-photo-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .photo-item:hover .add-photo-hint { opacity: 1; }
+    .add-photo-hint svg { opacity: 0.4; }
+    .add-photo-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+    }
+    .photo-item:hover .photo-overlay { opacity: 1; }
+    .photo-meta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      color: var(--light);
+      line-height: 1;
+    }
+    .photo-meta-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+    .photo-expand {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s, background 0.2s;
+    }
+    .photo-item:hover .photo-expand { opacity: 1; }
+    .photo-expand:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Upload hint bar */
+    .upload-hint {
+      margin-top: 2rem;
+      border: 1px dashed rgba(192,19,42,0.3);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+    .upload-hint svg { flex-shrink: 0; }
+    .upload-hint strong { color: var(--light); }
+
+    /* CONTACT */
+    #contact {
+      padding: 6rem 3rem;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: 'CONTACT';
+      position: absolute;
+      bottom: -2rem;
+      right: -1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14rem;
+      color: rgba(255,255,255,0.02);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .contact-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+    .contact-left h2 { margin-bottom: 1.2rem; }
+    .contact-left p {
+      color: rgba(240,236,228,0.55);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--light);
+      transition: color 0.2s;
+    }
+    .contact-detail:last-of-type { border-bottom: 1px solid var(--border); }
+    .contact-detail:hover { color: var(--accent); }
+    .contact-detail-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-detail:hover .contact-detail-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .contact-detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-detail-value { font-size: 0.95rem; margin-top: 0.1rem; }
+
+    /* Contact form */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--light);
+      padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+      cursor: none;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus { border-color: var(--accent); }
+    .form-field select option { background: var(--bg3); }
+    .form-field textarea { height: 130px; }
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--accent);
+      border: none;
+      color: var(--light);
+      padding: 1rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--accent2); }
+    .submit-btn svg { transition: transform 0.3s; }
+    .submit-btn:hover svg { transform: translateX(4px); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 100%;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-link {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(192,19,42,0.08); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      background: none;
+      color: var(--light);
+      cursor: none;
+      transition: background 0.2s;
+    }
+    .lightbox-close:hover { background: var(--accent); border-color: var(--accent); }
+    .lightbox-content {
+      max-width: 80vw;
+      max-height: 80vh;
+      position: relative;
+    }
+    .lightbox-img {
+      width: 600px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-caption {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .lightbox-caption h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+    }
+    .lightbox-caption p {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left > * {
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .hero-eyebrow { animation-delay: 0.1s; }
+    h1             { animation-delay: 0.25s; }
+    .hero-desc     { animation-delay: 0.4s; }
+    .hero-cta      { animation-delay: 0.55s; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #home { grid-template-columns: 1fr; }
+      .hero-right { height: 50vh; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .photo-grid { columns: 2; }
+      nav { padding: 1.2rem 1.5rem; }
+      #portfolio, #contact { padding: 4rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">Jack Jacobson<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Concert &amp; Live Music Photography</p>
+      <h1>Capturing<em>The Moment</em></h1>
+      <p class="hero-desc">
+        Front-row energy. Stage-light drama. The split second when music becomes something you can see. Based in Atlanta — shooting everywhere.
+      </p>
+      <a href="#portfolio" class="hero-cta">
+        View Portfolio
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-img-grid">
+        <div class="hero-img-cell" data-label="Live">
+          <div class="stage-light"></div>
+          <svg class="crowd-svg" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 80 Q10 60 20 70 Q30 55 40 65 Q50 50 60 62 Q70 55 80 60 Q90 48 100 58 Q110 52 120 60 Q130 50 140 58 Q150 52 160 62 Q170 55 180 65 Q190 58 200 70 L200 80Z" fill="rgba(0,0,0,0.7)"/>
+          </svg>
+        </div>
+        <div class="hero-img-cell" data-label="Stage">
+          <div class="stage-light"></div>
+          <svg class="crowd-svg" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 80 Q15 58 25 68 Q35 52 50 65 Q60 50 75 62 Q85 48 100 60 Q115 50 130 62 Q145 52 160 65 Q170 55 185 68 Q192 60 200 72 L200 80Z" fill="rgba(0,0,0,0.7)"/>
+          </svg>
+        </div>
+        <div class="hero-img-cell" data-label="Crowd">
+          <div class="stage-light"></div>
+          <svg class="crowd-svg" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 80 Q12 62 22 72 Q32 56 44 66 Q56 52 68 63 Q80 50 92 60 Q104 52 116 62 Q128 50 140 62 Q152 54 164 66 Q176 58 188 70 Q194 62 200 74 L200 80Z" fill="rgba(0,0,0,0.7)"/>
+          </svg>
+        </div>
+        <div class="hero-img-cell" data-label="Lights">
+          <div class="stage-light"></div>
+          <svg class="crowd-svg" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 80 Q8 64 18 74 Q28 58 42 68 Q54 54 66 65 Q78 52 90 62 Q102 50 114 60 Q126 52 138 63 Q150 55 162 66 Q174 58 186 70 Q193 63 200 75 L200 80Z" fill="rgba(0,0,0,0.7)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Shows Shot</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Artists</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span>Concert Photography</span>
+      <span>Live Events</span>
+      <span>Stage &amp; Light</span>
+      <span>Festival Coverage</span>
+      <span>Editorial</span>
+      <span>Press Passes</span>
+      <span>Atlanta &amp; Beyond</span>
+      <span>Concert Photography</span>
+      <span>Live Events</span>
+      <span>Stage &amp; Light</span>
+      <span>Festival Coverage</span>
+      <span>Editorial</span>
+      <span>Press Passes</span>
+      <span>Atlanta &amp; Beyond</span>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Selected Work</p>
+        <h2>Portfolio</h2>
+      </div>
+      <span class="section-count">09</span>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filterTab(this,'all')">All</button>
+      <button class="tab" onclick="filterTab(this,'festival')">Festivals</button>
+      <button class="tab" onclick="filterTab(this,'club')">Club Shows</button>
+      <button class="tab" onclick="filterTab(this,'arena')">Arena</button>
+    </div>
+
+    <div class="photo-grid" id="photoGrid">
+
+      <div class="photo-item" data-cat="festival">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Festival Main Stage</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Festival Main Stage','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="club">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Intimate Venue</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Intimate Venue','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="arena">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Arena Tour</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Arena Tour','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="festival">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Outdoor Festival</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Outdoor Festival','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="club">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Small Venue Energy</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Small Venue Energy','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="arena">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Sold-Out Night</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Sold-Out Night','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="festival">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Headliner Set</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Headliner Set','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="club">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Underground Show</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Underground Show','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="photo-item" data-cat="arena">
+        <div class="photo-placeholder">
+          <div class="light-beam"></div>
+          <div class="crowd-bottom"></div>
+          <div class="dot-performer"></div>
+          <div class="add-photo-hint">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Replace with your photo</span>
+          </div>
+        </div>
+        <div class="photo-overlay">
+          <div class="photo-meta-title">Big Production</div>
+          <div class="photo-meta-sub">Edit artist name here</div>
+        </div>
+        <div class="photo-expand" onclick="openLightbox('Big Production','Edit artist name here')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4M2 2v4M12 2h-4M12 2v4M2 12h4M2 12v-4M12 12h-4M12 12v-4" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="upload-hint">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 13V7M7 10l3-3 3 3M5 16h10a2 2 0 002-2V9a2 2 0 00-2-2h-1.5L10 4 6.5 7H5a2 2 0 00-2 2v5a2 2 0 002 2z" stroke="#c0132a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>To add your photos:</strong> replace each <code>photo-placeholder</code> div in the HTML with an <code>&lt;img&gt;</code> tag pointing to your image file. Upload your images to the same GitHub repo folder.</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="section-label">Get In Touch</p>
+        <h2>Let's Work<br>Together</h2>
+        <p>Available for press passes, editorial assignments, band promo shoots, and festival coverage. Always open to new artists and venues.</p>
+
+        <a href="mailto:hello@jackjacobsonphotos.com" class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4l6 5 6-5M2 4h12v9H2V4z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">hello@jackjacobsonphotos.com</div>
+          </div>
+        </a>
+        <a href="#" class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="4.5" r="0.75" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Instagram</div>
+            <div class="contact-detail-value">@jackjacobsonphotos</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="contact-right">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" />
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Inquiry Type</label>
+            <select>
+              <option value="">Select one...</option>
+              <option>Press / Editorial</option>
+              <option>Band / Artist Promo</option>
+              <option>Festival Coverage</option>
+              <option>Licensing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea placeholder="Tell me about the project, date, venue..."></textarea>
+          </div>
+          <button class="submit-btn">
+            Send Message
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Jack Jacobson<span>.</span></div>
+    <div class="footer-copy">&copy; 2026 Jack Jacobson Photos. All rights reserved.</div>
+    <div class="footer-social">
+      <a href="#" class="social-link">IG</a>
+      <a href="#" class="social-link">TW</a>
+      <a href="#" class="social-link">VS</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="lightbox-content">
+      <div class="lightbox-img" id="lightboxImg"></div>
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxSub"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+      ring.style.left   = e.clientX + 'px';
+      ring.style.top    = e.clientY + 'px';
+    });
+
+    // Filter tabs
+    function filterTab(btn, cat) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.photo-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat === cat) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Lightbox
+    function openLightbox(title, sub) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxSub').textContent = sub;
+      document.getElementById('lightboxImg').innerHTML = `
+        <div style="width:600px;height:400px;background:linear-gradient(135deg,#1a0810,#3d0f1a,#0d0408);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:40%;height:100%;background:linear-gradient(to bottom,rgba(255,255,255,0.08),transparent);clip-path:polygon(25%0%,75%0%,100%100%,0%100%);"></div>
+          <div style="width:16px;height:16px;background:rgba(255,255,255,0.8);border-radius:50%;box-shadow:0 0 30px 12px rgba(192,19,42,0.3),0 0 80px 30px rgba(255,255,255,0.08);"></div>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,rgba(0,0,0,0.9),transparent);"></div>
+          <p style="position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.3);white-space:nowrap;">Replace placeholder with your photo</p>
+        </div>`;
+      lb.classList.add('open');
+    }
+    function closeLightbox(e) {
+      if (!e || e.target === document.getElementById('lightbox') || e.currentTarget.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')}); });
+  </script>
+</body>
+</html>
